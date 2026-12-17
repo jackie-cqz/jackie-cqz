@@ -1,39 +1,42 @@
 <a href="https://jackie-cqz.github.io/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-header-dark.svg?v=1fef9f29564d">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/profile-header-light.svg?v=1fef9f29564d">
-    <img alt="Hello, I'm jackie-cqz. AI systems and autonomous agents. Building things. Taking notes. Following the interesting questions." src="./assets/profile-header-light.svg?v=1fef9f29564d" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-header-dark.svg?v=cb8c37f1b2c4">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/profile-header-light.svg?v=cb8c37f1b2c4">
+    <img alt="jackie-cqz — AI systems, Agent Infra, and privacy-preserving ML." src="./assets/profile-header-light.svg?v=cb8c37f1b2c4" width="100%">
   </picture>
 </a>
 
 [Website ↗](https://jackie-cqz.github.io/) &nbsp; · &nbsp; [Writing](https://jackie-cqz.github.io/archive.html) &nbsp; · &nbsp; [About](https://jackie-cqz.github.io/about.html)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/token-stats-dark.svg?v=8f9dfe86154d">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/token-stats-light.svg?v=8f9dfe86154d">
-  <img alt="Vibe Coding Stats: daily token activity, total cost, active days, longest streak, and the five models with the highest cost." src="./assets/token-stats-light.svg?v=8f9dfe86154d" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/token-stats-dark.svg?v=49c3173cd3f8">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/token-stats-light.svg?v=49c3173cd3f8">
+  <img alt="Vibe Coding Stats: daily token activity, estimated cost, active days, longest streak, and top five models by cost." src="./assets/token-stats-light.svg?v=49c3173cd3f8" width="100%">
 </picture>
 
 <br>
 
-<sub>02 / A LITTLE CONTEXT</sub>
-
 ## About
 
-I'm a student at **Beihang University**, currently interning at **Z.ai**. I work on AI systems, autonomous agents, and privacy-preserving machine learning, exploring the engineering that connects models to working systems.
+I'm a student at **Beihang University**, currently interning at **Z.ai**, where I work on **Agent Harness**. Previously, I worked at **Noetix Robotics** on proprioceptive reinforcement learning for wheel-legged robots.
 
-My work spans planning and tool use for LLM agents, vision-language robotic manipulation, reinforcement learning for robot control, and fully homomorphic encryption for private inference.
+My research and engineering focus on **AI systems**, **Agent Infra**, and **privacy-preserving machine learning**, exploring the engineering that connects models to working systems. My work spans agent harnesses, scalable sandboxes, vision-language robotic manipulation, and fully homomorphic encryption (FHE) for private inference.
 
 ### Current interests
 
-- **Memory & context** — Persistent learning and contextual reasoning across sessions.
-- **Agent collaboration** — Planning, coordination, and scalable multi-agent workflows.
-- **Evolution & adaptation** — Self-improvement, feedback, and autonomous adaptation.
+- **Harness & execution infrastructure** — Scalable sandboxes, FUSE workspaces, runtime guardrails, context management, and desktop computer-use.
+- **Agent memory security** — Protecting persistent agent memory against poisoning, leakage, and unauthorized manipulation.
+- **Agent networking & protocols** — Peer-to-peer agent discovery, cross-machine task delegation, and multi-agent orchestration built on MCP and ACP.
+- **Inference & serving systems** — High-throughput LLM kernels and omni-modality model serving.
 
 ### Tech stack
 
-`Python` &nbsp; `TypeScript` &nbsp; `C` &nbsp; `C++`
+`Python` &nbsp; `TypeScript` &nbsp; `Rust` &nbsp; `C` &nbsp; `C++`
+
+### Say hi
+
+Always open to a **coffee chat** — feel free to reach out at [jackie.clqn@gmail.com](mailto:jackie.clqn@gmail.com) to talk about agents, robotics, privacy-preserving computing, or embedded hardware.
 
 ---
 
-<sub>Notes on AI systems, autonomous agents, and privacy-preserving computing. [Read the notebook ↗](https://jackie-cqz.github.io/)</sub>
+<sub>Notes on AI systems, agent infrastructure, and privacy-preserving computing. [Read the notebook ↗](https://jackie-cqz.github.io/)</sub>
