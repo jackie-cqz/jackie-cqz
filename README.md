@@ -9,9 +9,9 @@
 [Website ↗](https://jackie-cqz.github.io/) &nbsp; · &nbsp; [Writing](https://jackie-cqz.github.io/archive.html) &nbsp; · &nbsp; [About](https://jackie-cqz.github.io/about.html)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/token-stats-dark.svg?v=21f6499f54a5">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/token-stats-light.svg?v=21f6499f54a5">
-  <img alt="Vibe Coding Stats: daily token activity, estimated cost, active days, longest streak, and top five models by cost." src="./assets/token-stats-light.svg?v=21f6499f54a5" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/token-stats-dark.svg?v=676c33e1e2f6">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/token-stats-light.svg?v=676c33e1e2f6">
+  <img alt="Vibe Coding Stats: daily token activity, estimated cost, active days, longest streak, and top five models by cost." src="./assets/token-stats-light.svg?v=676c33e1e2f6" width="100%">
 </picture>
 
 <br>
