@@ -14,6 +14,8 @@
   <img alt="Vibe Coding Stats: daily token activity, estimated cost, active days, longest streak, and top five models by cost." src="https://raw.githubusercontent.com/jackie-cqz/jackie-cqz/main/assets/token-stats-light.svg?v=676c33e1e2f6" width="100%">
 </picture>
 
+[2026 Token 年度报告 ↗](https://jackie-cqz.github.io/token-2026.html)
+
 <br>
 
 ## About
