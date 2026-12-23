@@ -9,9 +9,9 @@
 [Website ↗](https://jackie-cqz.github.io/) &nbsp; · &nbsp; [Writing](https://jackie-cqz.github.io/archive.html) &nbsp; · &nbsp; [About](https://jackie-cqz.github.io/about.html)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jackie-cqz/jackie-cqz/main/assets/token-stats-dark.svg?v=49c3173cd3f8">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/jackie-cqz/jackie-cqz/main/assets/token-stats-light.svg?v=49c3173cd3f8">
-  <img alt="Vibe Coding Stats: daily token activity, estimated cost, active days, longest streak, and top five models by cost." src="https://raw.githubusercontent.com/jackie-cqz/jackie-cqz/main/assets/token-stats-light.svg?v=49c3173cd3f8" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jackie-cqz/jackie-cqz/main/assets/token-stats-dark.svg?v=676c33e1e2f6">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/jackie-cqz/jackie-cqz/main/assets/token-stats-light.svg?v=676c33e1e2f6">
+  <img alt="Vibe Coding Stats: daily token activity, estimated cost, active days, longest streak, and top five models by cost." src="https://raw.githubusercontent.com/jackie-cqz/jackie-cqz/main/assets/token-stats-light.svg?v=676c33e1e2f6" width="100%">
 </picture>
 
 [2026 Token Year in Review ↗](https://jackie-cqz.github.io/token-2026.html)
