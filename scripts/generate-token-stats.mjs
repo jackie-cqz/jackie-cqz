@@ -145,6 +145,11 @@ const peak = dateRange
 const summary = { startDate, endDate, dateRange, dailyTotals, totalTokens, totalCost, activeDays, longestStreak, peak, costs };
 const renderSvg = (mode) => renderTokenStats(summary, mode);
 
+const forceTokenStats = process.argv.includes("--force");
+const existingTokenLight = await readFile(resolve(outputDirectory, "token-stats-light.svg"), "utf8").catch(() => "");
+const existingEndDate = existingTokenLight.match(/from \d{4}-\d{2}-\d{2} to (\d{4}-\d{2}-\d{2})/)?.[1] || "";
+const skipTokenStats = !forceTokenStats && existingEndDate && existingEndDate > endDate;
+
 const lightSvg = renderSvg("light");
 const darkSvg = renderSvg("dark");
 const lightHeader = renderProfileHeader("light");
@@ -152,24 +157,31 @@ const darkHeader = renderProfileHeader("dark");
 const lightExperience = renderExperienceCard("light");
 const darkExperience = renderExperienceCard("dark");
 await mkdir(outputDirectory, { recursive: true });
-await Promise.all([
-  writeFile(resolve(outputDirectory, "token-stats-light.svg"), lightSvg),
-  writeFile(resolve(outputDirectory, "token-stats-dark.svg"), darkSvg),
+const writes = [
   writeFile(resolve(outputDirectory, "profile-header-light.svg"), lightHeader),
   writeFile(resolve(outputDirectory, "profile-header-dark.svg"), darkHeader),
   writeFile(resolve(outputDirectory, "experience-light.svg"), lightExperience),
   writeFile(resolve(outputDirectory, "experience-dark.svg"), darkExperience),
-]);
+];
+if (!skipTokenStats) {
+  writes.push(
+    writeFile(resolve(outputDirectory, "token-stats-light.svg"), lightSvg),
+    writeFile(resolve(outputDirectory, "token-stats-dark.svg"), darkSvg),
+  );
+}
+await Promise.all(writes);
 
 const cacheKey = createHash("sha256").update(lightSvg).update(darkSvg).digest("hex").slice(0, 12);
 const headerCacheKey = createHash("sha256").update(lightHeader).update(darkHeader).digest("hex").slice(0, 12);
 const experienceCacheKey = createHash("sha256").update(lightExperience).update(darkExperience).digest("hex").slice(0, 12);
 const readmePath = resolve(repositoryRoot, "README.md");
 const readme = await readFile(readmePath, "utf8");
-const updatedReadme = readme
-  .replace(/(assets\/token-stats-(?:dark|light)\.svg)\?v=[a-f0-9]+/g, `$1?v=${cacheKey}`)
-  .replace(/(assets\/profile-header-(?:dark|light)\.svg)\?v=[a-f0-9]+/g, `$1?v=${headerCacheKey}`)
-  .replace(/(assets\/experience-(?:dark|light)\.svg)\?v=[a-f0-9]+/g, `$1?v=${experienceCacheKey}`);
+let updatedReadme = readme
+  .replace(/(assets\/profile-header-(?:dark|light)\.svg)\?v=[a-z0-9-]+/gi, `$1?v=${headerCacheKey}`)
+  .replace(/(assets\/experience-(?:dark|light)\.svg)\?v=[a-z0-9-]+/gi, `$1?v=${experienceCacheKey}`);
+if (!skipTokenStats) {
+  updatedReadme = updatedReadme.replace(/(assets\/token-stats-(?:dark|light)\.svg)\?v=[a-z0-9-]+/gi, `$1?v=${cacheKey}`);
+}
 await writeFile(readmePath, updatedReadme);
 
 console.log(JSON.stringify({
