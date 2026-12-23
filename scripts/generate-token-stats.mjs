@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderProfileHeader, renderTokenStats } from "./render-profile.mjs";
+import { renderExperienceCard, renderProfileHeader, renderTokenStats } from "./render-profile.mjs";
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = resolve(scriptDirectory, "..");
@@ -149,21 +149,27 @@ const lightSvg = renderSvg("light");
 const darkSvg = renderSvg("dark");
 const lightHeader = renderProfileHeader("light");
 const darkHeader = renderProfileHeader("dark");
+const lightExperience = renderExperienceCard("light");
+const darkExperience = renderExperienceCard("dark");
 await mkdir(outputDirectory, { recursive: true });
 await Promise.all([
   writeFile(resolve(outputDirectory, "token-stats-light.svg"), lightSvg),
   writeFile(resolve(outputDirectory, "token-stats-dark.svg"), darkSvg),
   writeFile(resolve(outputDirectory, "profile-header-light.svg"), lightHeader),
   writeFile(resolve(outputDirectory, "profile-header-dark.svg"), darkHeader),
+  writeFile(resolve(outputDirectory, "experience-light.svg"), lightExperience),
+  writeFile(resolve(outputDirectory, "experience-dark.svg"), darkExperience),
 ]);
 
 const cacheKey = createHash("sha256").update(lightSvg).update(darkSvg).digest("hex").slice(0, 12);
 const headerCacheKey = createHash("sha256").update(lightHeader).update(darkHeader).digest("hex").slice(0, 12);
+const experienceCacheKey = createHash("sha256").update(lightExperience).update(darkExperience).digest("hex").slice(0, 12);
 const readmePath = resolve(repositoryRoot, "README.md");
 const readme = await readFile(readmePath, "utf8");
 const updatedReadme = readme
   .replace(/(assets\/token-stats-(?:dark|light)\.svg)\?v=[a-f0-9]+/g, `$1?v=${cacheKey}`)
-  .replace(/(assets\/profile-header-(?:dark|light)\.svg)\?v=[a-f0-9]+/g, `$1?v=${headerCacheKey}`);
+  .replace(/(assets\/profile-header-(?:dark|light)\.svg)\?v=[a-f0-9]+/g, `$1?v=${headerCacheKey}`)
+  .replace(/(assets\/experience-(?:dark|light)\.svg)\?v=[a-f0-9]+/g, `$1?v=${experienceCacheKey}`);
 await writeFile(readmePath, updatedReadme);
 
 console.log(JSON.stringify({
